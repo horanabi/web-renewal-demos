@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>WB WEB STUDIO — 제조·B2B 기업 홈페이지 리뉴얼</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--paper:#f4f3ef;--surface:#eceae3;--ink:#121212;--muted:#5a5955;--line:#d4d1c7;--accent:#c83e1b;--mono:"IBM Plex Mono",monospace;--sans:"Pretendard",-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:50;background:rgba(244,243,239,.94);border-bottom:1px solid var(--line)}
+.topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px}
+.brand{font-family:var(--mono);font-weight:600;font-size:.92rem;letter-spacing:.04em}
+.nav-center{display:flex;gap:32px;font-size:.9rem;color:var(--muted)}
+.nav-right{text-align:right}
+.link-cta{font-family:var(--mono);font-size:.85rem;font-weight:600;border-bottom:1.5px solid var(--ink);padding-bottom:2px}
+.hero{padding:84px 0 68px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:52px;align-items:end}
+.kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;color:var(--accent);margin-bottom:20px}
+h1{font-size:clamp(2.1rem,4.5vw,3.7rem);font-weight:700;line-height:1.15;letter-spacing:-.035em;word-break:keep-all}
+.hero-side{border-left:1px solid var(--line);padding-left:28px}
+.hero-side p{font-size:1rem;color:var(--muted);margin-bottom:26px;word-break:keep-all}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn-solid{background:var(--ink);color:var(--paper);padding:13px 22px;font-weight:600;font-size:.93rem}
+.btn-solid:hover{background:var(--accent)}
+.btn-line{border:1px solid var(--ink);color:var(--ink);padding:12px 20px;font-weight:600;font-size:.93rem}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.strip-item{padding:26px 22px;border-right:1px solid var(--line)}
+.strip-item:first-child{padding-left:0}
+.strip-item:last-child{border-right:none}
+.strip-num{font-family:var(--mono);font-size:1.5rem;font-weight:600;margin-bottom:6px}
+.strip-label{font-size:.85rem;color:var(--muted)}
+section{padding:80px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:200px 1fr;gap:36px;margin-bottom:44px}
+.sec-idx{font-family:var(--mono);font-size:.8rem;color:var(--muted);padding-top:6px}
+.sec-title{font-size:clamp(1.55rem,2.8vw,2.2rem);font-weight:700;letter-spacing:-.03em;line-height:1.25;word-break:keep-all}
+.spec-list{border-top:1px solid var(--ink)}
+.spec-row{display:grid;grid-template-columns:86px 260px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.spec-code{font-family:var(--mono);font-size:.84rem;color:var(--accent);font-weight:600}
+.spec-name{font-size:1.12rem;font-weight:700}
+.spec-desc{color:var(--muted);font-size:.95rem;word-break:keep-all}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.tier{padding:34px 28px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between}
+.tier:last-child{border-right:none}
+.tier.primary{background:var(--surface)}
+.tier-tag{font-family:var(--mono);font-size:.76rem;color:var(--muted);margin-bottom:12px}
+.tier.primary .tier-tag{color:var(--accent);font-weight:600}
+.tier h3{font-size:1.25rem;font-weight:700}
+.tier-price{font-family:var(--mono);font-size:1.95rem;font-weight:600;margin:16px 0 22px}
+.tier-price span{font-family:var(--sans);font-size:.88rem;font-weight:400;color:var(--muted)}
+.tier-list{list-style:none;border-top:1px solid var(--line);padding-top:18px;margin-bottom:28px}
+.tier-list li{font-size:.91rem;padding:7px 0;border-bottom:1px solid rgba(212,209,199,.5)}
+.contact-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+.contact-box{background:var(--ink);color:var(--paper);padding:36px}
+.contact-email{font-family:var(--mono);font-size:clamp(1.05rem,2vw,1.45rem);font-weight:600;display:inline-block;border-bottom:1.5px solid var(--accent);padding-bottom:4px;margin:10px 0 18px}
+footer{padding:32px 0;font-family:var(--mono);font-size:.78rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.topbar{grid-template-columns:1fr auto}.nav-center{display:none}.hero-grid,.sec-head,.spec-row,.price-grid,.contact-grid{grid-template-columns:1fr;gap:20px}.hero-side{border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:20px}.strip{grid-template-columns:repeat(2,1fr)}.strip-item{padding:18px 14px;border-bottom:1px solid var(--line)}.tier{border-right:none;border-bottom:1px solid var(--line);padding:26px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap topbar"><div class="brand">WB WEB STUDIO</div><nav class="nav-center"><a href="#method">진행 방식</a><a href="#pricing">정찰 견적</a><a href="#contact">시안 요청</a></nav><div class="nav-right"><a href="#contact" class="link-cta">무료 시안 요청 →</a></div></div></header>
+<main><div class="wrap">
+<div class="hero"><div class="kicker">B2B / MANUFACTURING WEB RENEWAL</div><div class="hero-grid"><h1>현장 바이어가 신뢰하는<br/>기업 홈페이지, 시안부터<br/>먼저 보고 결정하세요.</h1><div class="hero-side"><p>보안 경고(HTTP)가 뜨거나 모바일에서 화면이 깨지는 오래된 기업 사이트를 3~5일 안에 정리합니다. 말로 설득하지 않고, 귀사 자료로 만든 실제 리뉴얼 시안을 먼저 보내드립니다.</p><div class="btn-row"><a href="#contact" class="btn-solid">무료 시안 받아보기</a><a href="#pricing" class="btn-line">패키지 단가 확인</a></div></div></div></div>
+<div class="strip"><div class="strip-item"><div class="strip-num">0 KRW</div><div class="strip-label">시안 불만족 시 비용</div></div><div class="strip-item"><div class="strip-num">3–5 DAYS</div><div class="strip-label">확정 후 실서버 오픈</div></div><div class="strip-item"><div class="strip-num">HTTPS + SEO</div><div class="strip-label">보안 인증 및 검색 등록 포함</div></div><div class="strip-item"><div class="strip-num">100%</div><div class="strip-label">소스코드 고객사 소유권 이전</div></div></div>
+<section id="method"><div class="sec-head"><div class="sec-idx">01 / WORKFLOW</div><h2 class="sec-title">복잡한 기획 회의 없이, 기존 사이트 자료만으로 바로 결과물을 뽑아냅니다.</h2></div><div class="spec-list"><div class="spec-row"><div class="spec-code">STEP 01</div><div class="spec-name">무료 시안 선제작 (24시간 내)</div><div class="spec-desc">현재 운영 중인 홈페이지 주소만 알려주시면 제품군·연락처·위치를 분석해 모바일에서도 깔끔하게 열리는 리뉴얼 웹 시안을 먼저 보내드립니다.</div></div><div class="spec-row"><div class="spec-code">STEP 02</div><div class="spec-name">시안 검토 후 계약 확정</div><div class="spec-desc">시안을 직접 열어보시고 적용을 원하실 때만 진행합니다. 선금 50% 입금 시 세부 페이지 구성과 카피 보완에 착수합니다.</div></div><div class="spec-row"><div class="spec-code">STEP 03</div><div class="spec-name">도메인 연결·보안(HTTPS) 오픈</div><div class="spec-desc">기존 도메인 그대로 연결하고 보안 인증서(SSL)와 네이버·구글 검색 등록까지 마친 뒤, 최종 검수 완료 시 잔금 50%를 정산합니다.</div></div></div></section>
+<section id="pricing"><div class="sec-head"><div class="sec-idx">02 / PRICING</div><h2 class="sec-title">숨겨진 옵션 없이, 필요한 범위에 맞춘 정찰 패키지.</h2></div><div class="price-grid"><div class="tier"><div><div class="tier-tag">STANDARD / 원페이지</div><h3>스탠다드 리뉴얼</h3><div class="tier-price">150<span>만 원</span></div><ul class="tier-list"><li>회사소개·주력품목·문의 통합 원페이지</li><li>PC / 모바일 / 태블릿 반응형 설계</li><li>원터치 전화 연결 및 이메일 문의</li><li>HTTPS 보안 적용 + 기본 SEO</li><li>수정 2회 · 오픈 후 30일 무상 보수</li></ul></div><a href="#contact" class="btn-line" style="text-align:center">스탠다드 시안 요청</a></div><div class="tier primary"><div><div class="tier-tag">RECOMMENDED / 멀티페이지</div><h3>비즈니스 풀 리뉴얼</h3><div class="tier-price">200<span>만 원</span></div><ul class="tier-list"><li>최대 5페이지 구성 (회사·제품·설비·실적·문의)</li><li>제품 사양표·카탈로그 구조 재정비</li><li>실시간 이메일 수신 온라인 견적 폼</li><li>HTTPS 보안 + 네이버/구글 검색 최적화</li><li>수정 3회 · 오픈 후 60일 무상 보수</li></ul></div><a href="#contact" class="btn-solid" style="text-align:center">비즈니스 시안 요청</a></div><div class="tier"><div><div class="tier-tag">GLOBAL / 수출 제조사</div><h3>영문·다국어 확장형</h3><div class="tier-price">300<span>만 원</span></div><ul class="tier-list"><li>비즈니스 풀 리뉴얼 전체 포함</li><li>해외 바이어용 영문(EN) 사이트 구축</li><li>영문 카탈로그 다운로드 및 해외 견적 폼</li><li>Google 글로벌 검색 구조화 마크업</li><li>전체 소스코드 100% 소유권 이전</li></ul></div><a href="#contact" class="btn-line" style="text-align:center">다국어 시안 요청</a></div></div></section>
+<section id="contact" style="border-bottom:none"><div class="sec-head"><div class="sec-idx">03 / CONTACT</div><h2 class="sec-title">현재 사이트 주소만 보내주시면 24시간 안에 시안을 회신합니다.</h2></div><div class="contact-grid"><div><p style="color:var(--muted);max-width:480px;margin-bottom:20px">담당자 허원빈이 직접 진단하고 시안을 제작합니다. 리뉴얼 시안을 받아보신 뒤 진행하지 않으셔도 별도 비용이나 영업 연락은 드리지 않습니다.</p><p style="font-family:var(--mono);font-size:.85rem;color:var(--muted)">대상 업종: 제조·기계·금형·부품·건축·인테리어·전문직 사무소</p></div><div class="contact-box"><div style="font-family:var(--mono);font-size:.78rem;color:#a8a29e">DIRECT INQUIRY</div><a class="contact-email" href="mailto:horanabisan@gmail.com?subject=[무료시안요청] 기업 홈페이지 리뉴얼">horanabisan@gmail.com</a><p style="font-size:.88rem;color:#d6d3d1">메일 제목에 회사명과 현재 홈페이지 주소를 적어 보내주시면 확인 후 1영업일 이내에 회신드립니다.</p></div></div></section>
+<footer><span>© 2026 WB WEB STUDIO · DIRECTOR WONBIN HEO</span><span>horanabisan@gmail.com</span></footer>
+</div></main>
+</body>
+</html>
